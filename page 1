@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green & Social Lending: A Master's Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .active-nav {
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0369a1; /* sky-700 */
+            border-right: 3px solid #0284c7; /* sky-600 */
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 400px;
+        }
+    </style>
+    <!-- Chosen Palette: "Regulatory Clarity" - Slate (Neutrals), Sky (Primary), Emerald (Green Loans), Rose (Risks/Social) -->
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans h-screen flex overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shadow-sm z-20 flex-shrink-0">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="ph ph-bank text-sky-600 text-2xl"></i>
+                <span>Sustain<span class="text-sky-600">Law</span>Hub</span>
+            </h1>
+            <p class="text-xs text-slate-500 mt-1 uppercase tracking-wide">Master's Module 2025</p>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <button onclick="switchTab('dashboard')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-3 active-nav" id="nav-dashboard">
+                <i class="ph ph-squares-four text-lg"></i>
+                Status Overview
+            </button>
+            <div class="px-6 py-2 mt-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">The Framework</div>
+            <button onclick="switchTab('principles')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3" id="nav-principles">
+                <i class="ph ph-book-open-text text-lg"></i>
+                GLP & SLP Principles
+            </button>
+            <button onclick="switchTab('structures')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3" id="nav-structures">
+                <i class="ph ph-git-branch text-lg"></i>
+                Transaction Structures
+            </button>
+            
+            <div class="px-6 py-2 mt-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Legal Practice</div>
+            <button onclick="switchTab('drafting')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3" id="nav-drafting">
+                <i class="ph ph-pen-nib text-lg"></i>
+                Drafting & Negotiation
+            </button>
+            <button onclick="switchTab('risks')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3" id="nav-risks">
+                <i class="ph ph-warning-octagon text-lg"></i>
+                Risks & Greenwashing
+            </button>
+            
+            <div class="px-6 py-2 mt-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Resources</div>
+            <button onclick="switchTab('library')" class="nav-item w-full text-left px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3" id="nav-library">
+                <i class="ph ph-books text-lg"></i>
+                Source Library
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100 bg-slate-50">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center text-sky-700 font-bold text-xs">JD</div>
+                <div>
+                    <p class="text-sm font-medium text-slate-700">Law Student</p>
+                    <p class="text-xs text-slate-500">Master's Candidate</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-slate-50/50 relative">
+        
+        <!-- Application Structure Plan:
+             The SPA is designed as a "Living Status Chapter". It moves from the high-level context (Dashboard) 
+             to the theoretical foundations (Principles), then to practical application (Structuring, Drafting), 
+             and finally to critical risk analysis (Greenwashing). 
+             
+             Why this structure?
+             1. Dashboard: Immediate context setting. Shows the "why" and "what" before the "how".
+             2. Principles: Law students must understand the soft law basis (LMA/LSTA principles) before drafting.
+             3. Structures: Explains *how* these loans exist in the wild (tranches, RCFs).
+             4. Drafting: The core value add for lawyers. Clause-by-clause breakdown.
+             5. Risks: The critical analysis required for Master's level work (liability, regulation).
+        -->
+
+        <!-- DASHBOARD SECTION -->
+        <div id="view-dashboard" class="content-view p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Green & Social Lending Status Report</h2>
+                <p class="text-lg text-slate-600 mt-2">Current landscape of "Use of Proceeds" debt finance instruments (2024-2025).</p>
+            </header>
+
+            <!-- Key metrics / Context Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600"><i class="ph ph-plant text-xl"></i></div>
+                        <span class="text-xs font-medium px-2 py-1 bg-slate-100 rounded text-slate-600">2025 Update</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Green Loan Principles (GLP)</h3>
+                    <p class="text-sm text-slate-600 mt-2">Updated in 2025 to clarify "Green Projects" vs "Transition". Stronger emphasis on external review integrity.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-2 bg-rose-50 rounded-lg text-rose-600"><i class="ph ph-users-three text-xl"></i></div>
+                        <span class="text-xs font-medium px-2 py-1 bg-slate-100 rounded text-slate-600">2025 Update</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Social Loan Principles (SLP)</h3>
+                    <p class="text-sm text-slate-600 mt-2">Focus on "target populations" and "social benefits". Strictly distinguished from SLLs by the "Use of Proceeds" requirement.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-2 bg-amber-50 rounded-lg text-amber-600"><i class="ph ph-scales text-xl"></i></div>
+                        <span class="text-xs font-medium px-2 py-1 bg-amber-100 text-amber-700 rounded">Regulatory Alert</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">FCA Anti-Greenwashing</h3>
+                    <p class="text-sm text-slate-600 mt-2">New FG24/3 guidance. Sustainability claims must be "fair, clear, and not misleading". High scrutiny on labelling.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Market Maturity Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Market Evolution: From Niche to Norm</h3>
+                    <p class="text-sm text-slate-500 mb-6">The shift from voluntary "gentleman's agreements" to rigorous contractual frameworks.</p>
+                    <div class="chart-container">
+                        <canvas id="maturityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Intro Text Block -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Why "Use of Proceeds" Matters</h3>
+                    <div class="prose prose-sm text-slate-600">
+                        <p class="mb-4">
+                            Unlike Sustainability-Linked Loans (SLLs), which focus on the <em>borrower's general behavior</em> (ESG rating, KPIs), Green and Social Loans are defined by the <strong>destination of the funds</strong>.
+                        </p>
+                        <p class="mb-4">
+                            This fundamental distinction creates a different legal risk profile. The primary risk in Green/Social loans is <strong>misallocation of funds</strong> (applying green money to brown assets) or <strong>failure of the asset</strong> to meet the criteria, rather than missing a corporate target.
+                        </p>
+                        <ul class="list-disc pl-4 space-y-2">
+                            <li><strong>Green Loans:</strong> Exclusive financing/re-financing of eligible Green Projects (e.g., solar plant construction).</li>
+                            <li><strong>Social Loans:</strong> Exclusive financing/re-financing of eligible Social Projects (e.g., affordable housing).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRINCIPLES SECTION (Soft Law) -->
+        <div id="view-principles" class="content-view hidden p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-6 border-b border-slate-200 pb-6">
+                <h2 class="text-3xl font-bold text-slate-900">The Soft Law Framework</h2>
+                <p class="text-lg text-slate-600 mt-2">Analysis of the LMA/APLMA/LSTA Principles (2025 Editions).</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Principles Navigator -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 sticky top-4">
+                        <h4 class="font-bold text-slate-700 mb-3">Core Components</h4>
+                        <div class="space-y-2">
+                            <button onclick="showComponent(1)" class="component-btn w-full text-left px-4 py-2 text-sm rounded-md bg-sky-50 text-sky-700 font-medium hover:bg-sky-100 transition-colors border border-sky-100">1. Use of Proceeds</button>
+                            <button onclick="showComponent(2)" class="component-btn w-full text-left px-4 py-2 text-sm rounded-md bg-white text-slate-600 hover:bg-slate-50 transition-colors border border-transparent">2. Project Evaluation</button>
+                            <button onclick="showComponent(3)" class="component-btn w-full text-left px-4 py-2 text-sm rounded-md bg-white text-slate-600 hover:bg-slate-50 transition-colors border border-transparent">3. Management of Proceeds</button>
+                            <button onclick="showComponent(4)" class="component-btn w-full text-left px-4 py-2 text-sm rounded-md bg-white text-slate-600 hover:bg-slate-50 transition-colors border border-transparent">4. Reporting</button>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-100">
+                            <h4 class="font-bold text-slate-700 mb-2 text-xs uppercase">Key Difference</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                While SLLs rely on <em>margin ratchets</em>, Green/Social loans rely on the <em>purpose clause</em>. The "Green" label is binary: you are compliant, or you are declassified.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principles Content -->
+                <div class="lg:col-span-3">
+                    <!-- Component 1 -->
+                    <div id="comp-1" class="component-detail bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600 font-bold">1</div>
+                            <h3 class="text-2xl font-bold text-slate-800">Use of Proceeds</h3>
+                        </div>
+                        <div class="prose max-w-none text-slate-600">
+                            <p>The fundamental determinant of a Green or Social Loan. The legal documentation must explicitly state that loan proceeds will be used for <strong>Eligible Projects</strong>.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                                <div class="bg-emerald-50 p-5 rounded-lg border border-emerald-100">
+                                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center gap-2"><i class="ph ph-plant"></i> Green Eligibility</h4>
+                                    <ul class="text-sm space-y-2 text-emerald-900 list-disc pl-4">
+                                        <li>Renewable Energy</li>
+                                        <li>Energy Efficiency</li>
+                                        <li>Pollution Prevention</li>
+                                        <li>Clean Transportation</li>
+                                        <li>Green Buildings</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-rose-50 p-5 rounded-lg border border-rose-100">
+                                    <h4 class="font-bold text-rose-800 mb-2 flex items-center gap-2"><i class="ph ph-heart"></i> Social Eligibility</h4>
+                                    <ul class="text-sm space-y-2 text-rose-900 list-disc pl-4">
+                                        <li>Affordable basic infrastructure</li>
+                                        <li>Access to essential services (Health, Ed)</li>
+                                        <li>Affordable housing</li>
+                                        <li>Food security</li>
+                                        <li>Socio-economic advancement</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <h4 class="font-bold text-slate-800 mt-6">Legal Drafting Nuance</h4>
+                            <p class="text-sm">
+                                "Exclusively" is the operative word. If a tranche is mixed (general corporate purposes + green), it cannot be labelled a Green Loan under the Principles. Tranching is the solution here (see 'Transaction Structures').
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Component 2 -->
+                    <div id="comp-2" class="component-detail hidden bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600 font-bold">2</div>
+                            <h3 class="text-2xl font-bold text-slate-800">Process for Project Evaluation & Selection</h3>
+                        </div>
+                        <div class="prose max-w-none text-slate-600">
+                            <p>The borrower must communicate to lenders:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>The environmental/social sustainability objectives.</li>
+                                <li>The process by which the borrower determines how projects fit the eligibility categories.</li>
+                                <li>Related eligibility criteria and exclusion criteria.</li>
+                            </ul>
+                            <div class="mt-6 p-4 bg-slate-50 border-l-4 border-amber-400">
+                                <h5 class="font-bold text-slate-700 text-sm">Negotiation Point: The "Green Framework"</h5>
+                                <p class="text-sm mt-1">Lenders increasingly require the borrower to have a published "Green Finance Framework" referenced in the Loan Agreement. If this framework changes, does the loan declassify?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Component 3 -->
+                    <div id="comp-3" class="component-detail hidden bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600 font-bold">3</div>
+                            <h3 class="text-2xl font-bold text-slate-800">Management of Proceeds</h3>
+                        </div>
+                        <div class="prose max-w-none text-slate-600">
+                            <p>Funds must be tracked. The net proceeds should be credited to a sub-account, moved to a sub-portfolio, or otherwise tracked by the borrower in an appropriate internal manner.</p>
+                            <h4 class="font-bold text-slate-800 mt-4">The "Look Back" Period</h4>
+                            <p>Refinancing is permitted, but the principles (and lenders) usually require disclosure of the "look back" period (e.g., refinancing assets built within the last 3 years).</p>
+                        </div>
+                    </div>
+
+                    <!-- Component 4 -->
+                    <div id="comp-4" class="component-detail hidden bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600 font-bold">4</div>
+                            <h3 class="text-2xl font-bold text-slate-800">Reporting</h3>
+                        </div>
+                        <div class="prose max-w-none text-slate-600">
+                            <p>Borrowers must keep up-to-date information on the use of proceeds. This is usually an annual requirement until full allocation.</p>
+                            <ul class="list-disc pl-5 space-y-2 mt-4">
+                                <li><strong>Allocation Reporting:</strong> List of projects funded, amounts allocated.</li>
+                                <li><strong>Impact Reporting:</strong> Expected impact (e.g., tons of CO2 avoided, number of affordable homes built).</li>
+                            </ul>
+                            <div class="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                                <h5 class="font-bold text-slate-700">LMA Recommendation (2025)</h5>
+                                <p class="text-sm mt-1">The use of qualitative performance indicators and, where feasible, quantitative performance measures. External review of this reporting is increasingly becoming market standard for larger deals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRANSACTION STRUCTURES -->
+        <div id="view-structures" class="content-view hidden p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Transaction Structures</h2>
+                <p class="text-lg text-slate-600 mt-2">How Green/Social loans are engineered in practice.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Structure 1: Pure Green Loan -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="h-40 bg-slate-50 rounded-lg mb-4 flex items-center justify-center border border-slate-100">
+                        <!-- CSS Representation of structure -->
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-32 py-2 bg-slate-700 text-white text-center rounded text-sm">Lenders</div>
+                            <div class="h-8 w-0.5 bg-slate-300"></div>
+                            <div class="w-32 py-2 bg-emerald-600 text-white text-center rounded text-sm shadow-lg shadow-emerald-100">Borrower (SPV)</div>
+                            <div class="h-8 w-0.5 bg-slate-300"></div>
+                            <div class="w-32 py-2 bg-emerald-100 text-emerald-800 text-center rounded text-xs border border-emerald-200">Wind Farm Project</div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">1. The "Pure Play" Green Loan</h3>
+                    <p class="text-sm text-slate-600 mt-2">Common in Project Finance. The borrower is often a Special Purpose Vehicle (SPV) where 100% of the business is the green asset. The easiest structure to align with GLP.</p>
+                </div>
+
+                <!-- Structure 2: Green Tranche -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="h-40 bg-slate-50 rounded-lg mb-4 flex items-center justify-center border border-slate-100">
+                        <!-- CSS Representation of structure -->
+                        <div class="flex flex-col items-center gap-2 w-full px-8">
+                            <div class="w-32 py-2 bg-slate-700 text-white text-center rounded text-sm">Syndicate</div>
+                            <div class="h-8 w-0.5 bg-slate-300"></div>
+                            <div class="flex gap-4 w-full justify-center">
+                                <div class="flex-1 py-2 bg-emerald-50 text-emerald-700 text-center rounded text-xs border border-emerald-200">Tranche A (Green)<br><span class="text-[10px] text-emerald-500">Capex for Retrofit</span></div>
+                                <div class="flex-1 py-2 bg-slate-200 text-slate-600 text-center rounded text-xs">Tranche B (Gen Corp)<br><span class="text-[10px] text-slate-500">Working Capital</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">2. The Green Tranche</h3>
+                    <p class="text-sm text-slate-600 mt-2">Common in Corporate Lending. A Revolving Credit Facility (RCF) or Term Loan where only <strong>one specific tranche</strong> is labelled Green. Proceeds from this tranche must be segregated and tracked.</p>
+                </div>
+
+                <!-- Revolving Credit Issues -->
+                <div class="col-span-1 md:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="ph ph-arrows-clockwise text-sky-600"></i>
+                        The "Revolving Green" Challenge
+                    </h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Revolving Credit Facilities (RCFs) are challenging for Green Loans because funds are drawn, repaid, and drawn again. How do you track the "Green-ness"?
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded border border-slate-100">
+                            <h4 class="font-bold text-slate-700 text-sm">Solution A: Tracing</h4>
+                            <p class="text-xs text-slate-500 mt-1">Borrower evidences that every drawdown under the Green RCF is matched to an eligible green expense within a short timeframe.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded border border-slate-100">
+                            <h4 class="font-bold text-slate-700 text-sm">Solution B: The Portfolio Approach</h4>
+                            <p class="text-xs text-slate-500 mt-1">Borrower maintains a pool of eligible green assets > total value of the Green RCF. This is cleaner for large corporates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRAFTING & NEGOTIATION -->
+        <div id="view-drafting" class="content-view hidden p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Drafting & Negotiation</h2>
+                <p class="text-lg text-slate-600 mt-2">Analysis of LMA Green Loan Draft Provisions (Nov 2024 / Jan 2025).</p>
+            </header>
+
+            <!-- Clause Explorer -->
+            <div class="space-y-4">
+                
+                <!-- Clause 1: Purpose -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center" onclick="toggleClause('clause-purpose')">
+                        <span class="font-bold text-slate-700">1. The Purpose Clause</span>
+                        <i class="ph ph-caret-down text-slate-400"></i>
+                    </button>
+                    <div id="clause-purpose" class="p-6 hidden">
+                        <div class="bg-slate-900 text-slate-300 font-mono text-sm p-4 rounded mb-4">
+                            "The Borrower shall apply all amounts borrowed by it under the Green Loan [Tranche] exclusively towards [financing / refinancing] the Eligible Green Projects."
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-sky-700 mb-2">Lender Perspective</h4>
+                                <ul class="text-xs text-slate-600 list-disc pl-4 space-y-1">
+                                    <li>Needs "Exclusively" to protect against greenwashing.</li>
+                                    <li>Wants tight definition of "Eligible Green Projects" (often referencing a Framework).</li>
+                                    <li>Refinancing needs look-back limits.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-emerald-700 mb-2">Borrower Perspective</h4>
+                                <ul class="text-xs text-slate-600 list-disc pl-4 space-y-1">
+                                    <li>Needs flexibility if a project gets cancelled or delayed.</li>
+                                    <li>Wants ability to substitute projects within the Eligible categories without lender consent.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clause 2: Representations -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center" onclick="toggleClause('clause-reps')">
+                        <span class="font-bold text-slate-700">2. Green Representations</span>
+                        <i class="ph ph-caret-down text-slate-400"></i>
+                    </button>
+                    <div id="clause-reps" class="p-6 hidden">
+                        <p class="text-sm text-slate-600 mb-4">The borrower represents that it is in compliance with the Green Loan Principles and its own Green Framework.</p>
+                        <div class="p-4 bg-amber-50 border-l-4 border-amber-400">
+                            <h4 class="font-bold text-amber-800 text-sm">Key Negotiation Point: "Misrepresentation"</h4>
+                            <p class="text-sm mt-1 text-amber-900">
+                                Does a breach of a Green Representation trigger a generic Event of Default (EoD)? <br>
+                                <strong>Market Standard:</strong> Usually NO. It triggers a "Declassification Event" (loss of green label) rather than acceleration of the loan, unless the breach also constitutes fraud or misapplication of funds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clause 3: Information Undertakings -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center" onclick="toggleClause('clause-info')">
+                        <span class="font-bold text-slate-700">3. Green Reporting (Info Undertakings)</span>
+                        <i class="ph ph-caret-down text-slate-400"></i>
+                    </button>
+                    <div id="clause-info" class="p-6 hidden">
+                        <div class="prose text-sm text-slate-600">
+                            <p>Obligation to supply:</p>
+                            <ul class="list-disc pl-4 mb-4">
+                                <li><strong>Green Information:</strong> Allocation and Impact reports.</li>
+                                <li><strong>External Review:</strong> Often an annual verification requirement.</li>
+                                <li><strong>Compliance Certificate:</strong> Often modified to include a "Green Confirmation".</li>
+                            </ul>
+                            <p class="font-bold">Risk:</p>
+                            <p>Failure to deliver the Green Report is usually an Event of Default (Technical Breach) if not remedied, but parties often negotiate this down to a Declassification Event.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clause 4: Declassification -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 flex justify-between items-center" onclick="toggleClause('clause-declass')">
+                        <span class="font-bold text-slate-700">4. Declassification Mechanics</span>
+                        <i class="ph ph-caret-down text-slate-400"></i>
+                    </button>
+                    <div id="clause-declass" class="p-6 hidden">
+                        <p class="text-sm text-slate-600 mb-4">
+                            If the loan stops being green (e.g., funds used for non-green purposes, or reporting fails), what happens?
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 bg-slate-50 rounded text-center">
+                                <i class="ph ph-tag-chevron text-2xl text-slate-400 mb-2"></i>
+                                <h4 class="font-bold text-sm">Label Strip</h4>
+                                <p class="text-xs text-slate-500">Loan can no longer be marketed or referred to as "Green".</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded text-center">
+                                <i class="ph ph-megaphone-simple text-2xl text-slate-400 mb-2"></i>
+                                <h4 class="font-bold text-sm">Publicity Ban</h4>
+                                <p class="text-xs text-slate-500">Borrower must cease all public claims regarding the loan's sustainability.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded text-center">
+                                <i class="ph ph-chart-line-up text-2xl text-slate-400 mb-2"></i>
+                                <h4 class="font-bold text-sm">No Margin Step-up?</h4>
+                                <p class="text-xs text-slate-500">Unlike SLLs, Green Loans rarely have a financial penalty for declassification. The penalty is reputational.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RISKS & GREENWASHING -->
+        <div id="view-risks" class="content-view hidden p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Risks & Greenwashing</h2>
+                <p class="text-lg text-slate-600 mt-2">The regulatory landscape in 2025.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="ph ph-siren text-rose-500"></i>
+                        FCA Anti-Greenwashing Rule
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Effective May 2024 (Guidance FG24/3). Applies to all FCA-authorized firms.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-slate-50 border-l-4 border-slate-800 rounded-r">
+                            <p class="text-sm font-semibold">"Sustainability claims must be fair, clear, and not misleading."</p>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            <strong>Impact on Lending:</strong> If a bank labels a loan as "Green" in its own reporting or to syndicates, it must substantiate that claim. This drives the demand for external reviews (Second Party Opinions - SPOs).
+                        </p>
+                        <p class="text-sm text-slate-600">
+                            <strong>Naming:</strong> Banks must be careful not to label a general corporate purpose loan as "Green" just because the borrower has good ESG credentials. That is misleading.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Liability Spectrum</h3>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                    <div class="mt-4 grid grid-cols-2 gap-4 text-xs text-slate-500">
+                        <div>
+                            <strong>Contractual Liability:</strong> Risk of EoD or Cross-Default if green undertakings are breached (low probability but high impact).
+                        </div>
+                        <div>
+                            <strong>Reputational Liability:</strong> "Greenwashing" accusations from NGOs or regulators if the project fails to deliver environmental benefits.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIBRARY / SOURCES -->
+        <div id="view-library" class="content-view hidden p-8 max-w-7xl mx-auto space-y-8">
+            <header class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Source Library</h2>
+                <p class="text-lg text-slate-600 mt-2">Core texts used for this module.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Source Item -->
+                <div class="bg-white p-5 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-sky-600 mb-2 uppercase">Principles</div>
+                    <h4 class="font-bold text-slate-800">Green Loan Principles (2025)</h4>
+                    <p class="text-xs text-slate-500 mt-2">LMA / APLMA / LSTA joint publication. The global standard.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-sky-600 mb-2 uppercase">Drafting</div>
+                    <h4 class="font-bold text-slate-800">LMA Green Loan Terms (Jan 2025)</h4>
+                    <p class="text-xs text-slate-500 mt-2">Standardized term sheet for investment grade transactions.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-rose-600 mb-2 uppercase">Risk</div>
+                    <h4 class="font-bold text-slate-800">FCA Guidance FG24/3</h4>
+                    <p class="text-xs text-slate-500 mt-2">Finalised non-handbook guidance on the anti-greenwashing rule.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-slate-600 mb-2 uppercase">Guidance</div>
+                    <h4 class="font-bold text-slate-800">External Review Guidance (2024)</h4>
+                    <p class="text-xs text-slate-500 mt-2">Best practices for SPOs and verification in loan markets.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all views
+            document.querySelectorAll('.content-view').forEach(el => el.classList.add('hidden'));
+            // Show selected view
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            
+            // Update Nav State
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active-nav');
+                el.classList.remove('text-sky-700');
+                el.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.add('active-nav');
+            activeBtn.classList.remove('text-slate-600');
+            
+            // Trigger chart resize if needed
+            if (tabId === 'dashboard') renderMaturityChart();
+            if (tabId === 'risks') renderRiskChart();
+        }
+
+        // --- Principles Logic ---
+        function showComponent(id) {
+            document.querySelectorAll('.component-detail').forEach(el => el.classList.add('hidden'));
+            document.getElementById('comp-' + id).classList.remove('hidden');
+            
+            // Update button styles
+            document.querySelectorAll('.component-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-50', 'text-sky-700', 'border-sky-100');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-transparent');
+            });
+            // Highlight active button (basic implementation, assuming order matches)
+            const btns = document.querySelectorAll('.component-btn');
+            btns[id-1].classList.remove('bg-white', 'text-slate-600', 'border-transparent');
+            btns[id-1].classList.add('bg-sky-50', 'text-sky-700', 'border-sky-100');
+        }
+
+        // --- Drafting Accordion Logic ---
+        function toggleClause(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // --- Charts ---
+        let maturityChartInstance = null;
+        let riskChartInstance = null;
+
+        function renderMaturityChart() {
+            const ctx = document.getElementById('maturityChart').getContext('2d');
+            if (maturityChartInstance) maturityChartInstance.destroy();
+
+            maturityChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2018 (Launch)', '2020', '2022', '2024', '2025 (Now)'],
+                    datasets: [{
+                        label: 'Market Standardization',
+                        data: [20, 45, 65, 80, 90],
+                        borderColor: '#0ea5e9', // sky-500
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Regulatory Scrutiny',
+                        data: [10, 20, 40, 75, 95],
+                        borderColor: '#f43f5e', // rose-500
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if(context.dataset.label === 'Market Standardization') {
+                                        return "LMA Principles & Model Clauses adoption";
+                                    }
+                                    return "FCA/EU Regulatory intervention";
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { display: false, min: 0, max: 100 },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderRiskChart() {
+            const ctx = document.getElementById('riskChart').getContext('2d');
+            if (riskChartInstance) riskChartInstance.destroy();
+
+            riskChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Misallocation', 'Reporting Failure', 'Project Delay', 'Greenwashing Claim'],
+                    datasets: [{
+                        label: 'Reputational Impact',
+                        data: [8, 5, 4, 10],
+                        backgroundColor: '#f43f5e', // rose
+                    },
+                    {
+                        label: 'Legal/Default Risk',
+                        data: [9, 3, 2, 2],
+                        backgroundColor: '#64748b', // slate
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 10, title: {display: true, text: 'Severity (1-10)'} }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMaturityChart();
+        });
+
+    </script>
+    
+    <!-- Visualization & Content Choices:
+         1. Charts: Used Chart.js (Line and Bar) to conceptualize "trends" and "risk" rather than hard financial data, 
+            as this is a legal overview. The line chart visualizes the divergence between market standardization (smoothing out) 
+            and regulatory scrutiny (spiking).
+         2. Interaction: Used a sidebar navigation for the "book chapters" feel. Used tabs/accordions for the Principles 
+            and Drafting sections to manage information density (20 pages of content compressed into interactables).
+         3. Color Coding: Consistently used Emerald for Green Loans, Rose for Social/Risk, Sky for structure.
+         4. No SVG/Mermaid: All icons are font-based (Phosphor) or CSS shapes. Charts are Canvas.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</body>
+</html>
